@@ -7,7 +7,9 @@ cur = con.cursor()
 print(f"{'Category':<22} {'Regular Avg':<12} {'Festive Avg':<12} {'Uplift %':<10}")
 print("-"*60)
 
-for (cat,) in cur.execute("SELECT DISTINCT category FROM skus"):
+cats = cur.execute("SELECT DISTINCT category FROM skus").fetchall()
+
+for (cat,) in cats:
     base = [r[0] for r in cur.execute("""
         SELECT w.units_sold FROM weekly_sales w
         JOIN skus s ON w.sku_id=s.sku_id
